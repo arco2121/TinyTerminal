@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>TinyTerminal</title>
+        <link rel="stylesheet" href="/css/xterm.css" />
+        <link rel="stylesheet" href="/css/index.css" />
+        <link rel="icon" href="/img/favicon.svg" />
+        <link rel="manifest" href="/manifest.json">
+    </head>
+    <body>
+        <div class="nav">
+            <div class="row">
+                <button onclick="location.href='/'"><object type="image/svg+xml" data="./img/favicon.svg"></object></button>
+                <h3>TinyTerminal</h3>
+            </div>
+            <div class="row">
+                <button id="colorthemeBt"><object type="image/svg+xml" data="./img/theme.svg"></object></button>
+            </div>
+        </div>
+        <div class="ui">
+            <div id="begin" class="col">
+                <h1>TinyTerminal</h1>
+                <div class="col marg col">
+                    <input type="text" style="border-color: var(--code_function);" id="host" placeholder="Connection IP" value="127.0.0.1">
+                    <input type="text" style="border-color: var(--code_root);" id="user" placeholder="Username">
+                    <input type="password" style="border-color: var(--code_message);" id="pass" placeholder="Password">
+                </div>
+                <button class="connect">Connect</button>
+            </div>
+            <div id="action" class="full container">
+                <div class="row start">
+                    <button class="dot" id="close_code" aria-label="close" style="background-color: var(--code_root)">
+                        <object type="image/svg+xml" data="/img/exit.svg"></object>
+                    </button>
+                    <button class="dot" id="full_code" aria-label="fullscreen" style="background-color: var(--code_function);">
+                        <object type="image/svg+xml" data="/img/expand.svg"></object>
+                    </button>
+                    <button class="dot" id="reload_code" aria-label="reload_inputs" style="background-color:  var(--code_message);">
+                        <object type="image/svg+xml" data="/img/reload.svg"></object>
+                    </button>
+                </div>
+                <code id="starter">
+                    <intr>./$></intr><func>*** ==> TinyTerminal <== ***</func><br><br>
+                    <func>*** Log into the terminal of another computer ***</func><br><br>
+                    <intr>./$></intr><func>start</func>()
+                </code>
+            </div>
+        </div>
+
+        <script src="/js/theme.js"></script>
+        <script src="/js/xterm.js"></script>
+        <script src="/js/InputToTerminal.js"></script>
+        <script src="/js/index.js"></script>
+        <script>
+            if ('serviceWorker' in navigator) navigator.serviceWorker.register('/service.js');
+        </script>
+    </body>
+</html>

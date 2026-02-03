@@ -1,0 +1,30 @@
+{
+  "name": "tinyterminal",
+  "version": "1.0.0",
+  "description": "A terminal web client for ssh",
+  "keywords": [
+    "js",
+    "terminal"
+  ],
+  "homepage": "https://github.com/arco2121/TinyTerminal#readme",
+  "bugs": {
+    "url": "https://github.com/arco2121/TinyTerminal/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arco2121/TinyTerminal.git"
+  },
+  "license": "ISC",
+  "author": "arco2121",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "http": "^0.0.1-security",
+    "ssh2": "^1.17.0",
+    "ws": "^8.19.0"
+  }
+}
