@@ -1,14 +1,16 @@
 let debug = false
 let stat = null;
+let errorCount = 100;
+const box = document.getElementById("starter");
+
 const connect = async () => {
+    let check = true;
     const action = document.getElementById("action");
     const begin = document.getElementById("begin");
     begin.style.display = "none";
     action.style.display = "flex";
-    const terminal_view = document.createElement("div");
+    const terminal_view = document.createElement("code");
     terminal_view.id = "terminal";
-    const box = document.getElementById("starter");
-    if(!stat) stat = box;
     const data = [
         document.getElementById("host").value,
         document.getElementById("user").value,
@@ -20,17 +22,21 @@ const connect = async () => {
         while(box.firstChild != null) box.removeChild(box.firstChild);
         box.appendChild(terminal_view);
         const terminal = new InputToTerminal(terminal_view, data);
+        while(check) terminal.checkError();
     } catch (er) {
-        action.removeChild(box);
-        console.log(data[1])
-        action.appendChild(stat);
+        check = false;
+        action.removeChild(terminal_view);
+        action.appendChild(box);
         action.style.display = "none";
         begin.style.display = "flex";
         const error = document.createElement("div");
+        errorCount++;
         error.classList.add("errore")
+        error.style.zIndex = errorCount;
         error.innerText = message != null ? message : er ? er : "Cannot connect to the machine";
         document.body.appendChild(error);
         await wait(3000);
+        if(errorCount - 1 > 100) errorCount--;
         error.style.animation = "disappear 0.2s ease-in-out forwards";
         await wait(200);
         document.body.removeChild(error);

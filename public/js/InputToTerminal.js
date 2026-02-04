@@ -1,7 +1,7 @@
 class InputToTerminal {
 
     constructor(terminal, data) {
-        const getVar = (name) => styles.getPropertyValue(name).trim();
+        const getVar = (name) => document.documentElement.style.getPropertyValue(name).trim();
         const { host, username, password } = data;
         this.error = 0;
         this.term = new Terminal({
@@ -32,31 +32,26 @@ class InputToTerminal {
             pass: password
         };
         this.term.open(terminal);
-        manageTransmition(all);
-        checkError();
+        this.manageTransmition(all);
     }
 
     manageTransmition(data) {
         this.socket = new WebSocket('ws://' + window.location.host);
-        this.socket.onopen = () => socket.send(JSON.stringify(data));
+        this.socket.onopen = () => this.socket.send(JSON.stringify(data));
         this.socket.onmessage = (e) => {
             if(e.data.contains("Error")) this.error = 1;
-            term.write(e.data);
+            this.term.write(e.data);
         }
         this.socket.onclose = () => this.error = 2;
-        term.onData(d => socket.send(d));
+        this.term.onData(d => this.socket.send(d));
     }
 
     checkError() {
-        const check = setInterval(() => {
-            if(this.error == 1) {
-                clearInterval(check);
-                throw new Error("Error during comunication")
-            } else if(this.error == 2) {
-                clearInterval(check);
-                throw new Error("Comunication closed")
-            }
-        }, 100)
+        if(this.error == 1) {
+            throw new Error("Error during comunication")
+        } else if(this.error == 2) {
+            throw new Error("Comunication closed")
+        }
     }
 
 }

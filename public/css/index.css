@@ -182,7 +182,7 @@ a
     height: 20px;
     aspect-ratio: 1/1;
     border-radius: 50%;
-    margin: 10px 0px 0px 15px;
+    margin: 15px;
     cursor: pointer;
     display: flex;
     justify-content: center;
@@ -423,7 +423,8 @@ optgroup
     display: flex;
     justify-content: center;
     flex-direction: column;
-    width: 60vh;
+    height: 80vh;
+    max-width: 90vw;
     aspect-ratio: 4/3;
     transition: all var(--halftime) cubic-bezier(0, 0, 0.15, 1.0);
     z-index: 2;
@@ -457,11 +458,6 @@ optgroup
     border-radius: 1005px;
     padding: 5px 10px;
     overflow-x: auto;
-}
-#render_frame
-{
-    position: relative;
-    z-index: 1;
 }
 iframe
 {
@@ -557,7 +553,7 @@ label
     .container
     {
         aspect-ratio: 4/3;
-        width: 75vw;
+        width: 95vw;
     }
 }
 @media (orientation: landscape) {
@@ -633,6 +629,10 @@ input {
     border-radius: 20px;
     border: solid var(--opposite) 3px;
     max-width: 600px;
+    animation: appear 0.2s ease-in-out forwards;
+}
+#action {
+    animation: appear 0.2s ease-in-out forwards;
 }
 .errore {
     position: fixed;
@@ -644,12 +644,15 @@ input {
     max-width: 400px;
     border: solid var(--code_root) 3px;
     backdrop-filter: 10px var(--code_root);
-    box-shadow: 0px 0px 20px var(--code_root);
+    box-shadow: 0px 0px 15px var(--code_root);
     animation: appear 0.2s ease-in-out forwards;
     background-color: var(--back);
-    z-index: 99;
     margin: 0;
+    pointer-events: all;
     height: auto;
     padding: 25px 10px;
     cursor: pointer;
+}
+code div {
+    max-width: 75vw;
 }
